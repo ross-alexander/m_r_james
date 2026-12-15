@@ -1,0 +1,60 @@
+%% ----------------------------------------------------------------------
+%%
+%% 2026-10-09: Test Technika font
+%%
+%% ----------------------------------------------------------------------
+
+\documentclass{article}
+
+\RequirePackage[paper=a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage[dvipsnames,svgnames]{xcolor}
+\RequirePackage[skip=3mm plus 2mm minus 1mm]{parskip}
+\RequirePackage{titlesec}
+\RequirePackage{graphicx}
+
+% \RequirePackage{multicol}
+% \RequirePackage{tikz}
+% \usetikzlibrary{calc}
+
+% Set Technika as the main document font
+
+\setmainfont{Technika-Book.otf}[
+    ItalicFont = Technika-BookItalic.otf,         % Optional
+    BoldFont = Technika-Bold.otf,
+    BoldItalicFont = Technika-BoldItalic.otf  % Optional
+]
+
+\definecolor{tcblue}{RGB}{25,64,122}
+
+% ----------------------------------------------------------------------
+%
+% titlesec
+%
+% ----------------------------------------------------------------------
+
+\titleformat{\section}%{command}
+[block]%[shape]
+{\Large\bfseries\scshape\color{tcblue}}%{format}
+{\setlength\fboxsep{0pt}%
+\colorbox{tcblue}{\parbox[c][8mm][c]{8mm}{%
+\centering\color{white}\fontsize{20}{30}\selectfont\thesection}%
+}%
+}%{label}
+{1cm}%{sep}
+{\raggedleft\hfill}%{before}
+[]%[after]
+
+\titleformat{\subsection}%{command}
+[block]%[shape]
+{\centering\bfseries\scshape\color{tcblue}}%{format}
+{}%{label}
+{1mm}%{sep}
+{}%{before}
+% [\hfill]%[after]
+
+\titlespacing{\subsection}{0pt}{2.0\parskip}{1.0\parskip}
+
+\begin{document}
+\input{notes.tex}
+\end{document}
